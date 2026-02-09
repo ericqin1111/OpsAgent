@@ -1,0 +1,80 @@
+# ====================================================================
+# Go 语言核心配置
+# ====================================================================
+# 忽略编译生成的二进制文件 (建议 build 输出到 bin 目录)
+bin/
+out/
+dist/
+
+# docs
+
+docs/
+CLAUDE.md
+AGENT.md
+context.md
+
+# 常见的可执行文件名
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+# 如果直接在根目录 build，忽略项目同名二进制文件
+# (根据你的项目名修改，如 agent 或 blog)
+/agent
+/blog
+
+# 单元测试与性能分析输出
+*.test
+*.out
+*.prof
+cpu.pprof
+mem.pprof
+block.pprof
+mutex.pprof
+coverage.txt
+
+# 依赖管理
+# Go 1.11+ 默认不提交 vendor，依赖由 go.mod/go.sum 管理
+# 如果你确实需要 vendor 模式，请删掉下面这行
+vendor/
+go.work
+go.work.sum
+
+# ====================================================================
+# 容器化与运维配置 (针对你的 Agent/Docker 项目)
+# ====================================================================
+# 敏感配置文件：绝对不要提交密码、Token、私钥
+.env
+.env.*
+!.env.example  # 建议保留一个示例模版供他人参考
+*.pem
+*.key
+
+# Docker 临时文件
+.docker/
+docker-compose.override.yml
+
+# 诊断证据与日志
+# 针对你设计的“证据采集”模块，忽略本地抓取的调试数据
+evidence_data/
+debug_log/
+*.log
+
+# ====================================================================
+# 编辑器与系统文件
+# ====================================================================
+# VS Code (你正在 Ubuntu 上用 Vim 插件，VS Code 的配置通常不建议提交)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# JetBrains / GoLand
+.idea/
+
+# 系统缓存
+.DS_Store
+Thumbs.db
